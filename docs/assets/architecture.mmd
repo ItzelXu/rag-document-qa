@@ -1,0 +1,21 @@
+flowchart LR
+    A[PDF Document] --> B[pdfplumber<br/>Extract text + tables]
+    B --> C{Chunk type}
+    C -->|Text pages| D[RecursiveCharacter<br/>chunk=900, overlap=100]
+    C -->|Tables| E[Keep table intact<br/>+ full page context]
+    D --> F[MiniLM-L6-v2<br/>Embeddings]
+    E --> F
+    F --> G[(FAISS<br/>Vector Store)]
+
+    Q[User Question] --> H[FAISS similarity<br/>top-k = 15]
+    G --> H
+    H --> I[Cross-Encoder Rerank<br/>ms-marco-MiniLM-L-6-v2]
+    I --> J[Top-6 chunks<br/>as context]
+    J --> K[Ollama<br/>llama3.1:8b]
+    Q --> K
+    K --> L[Grounded Answer<br/>with page + section]
+
+    classDef store fill:#e8f0fe,stroke:#4285f4;
+    classDef model fill:#fef7e0,stroke:#f9ab00;
+    class G store
+    class F,I,K model

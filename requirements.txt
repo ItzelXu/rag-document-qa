@@ -1,0 +1,16 @@
+pandas>=2.0
+pdfplumber>=0.10
+
+langchain-core>=0.3
+langchain-community>=0.3
+langchain-text-splitters>=0.3
+langchain-huggingface>=0.1
+langchain-ollama>=0.2
+
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+
+gradio>=5.0
+
+jupyter>=1.0
+ipywidgets>=8.0
